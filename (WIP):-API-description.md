@@ -4,7 +4,7 @@
    * Routing: lots/saratov?creatorId=5&status=1
    * Название метода: get (http-get)
    * входные параметры: 
-        * creatorId: long (defaultValue = null), 
+*         creatorId: long (defaultValue = null), 
 *         regionId: **int (string?)** (required), 
 *         statusId: int (default value 1), 
 *         pageId: uint (required), 
