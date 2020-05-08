@@ -30,11 +30,17 @@
    * выходные параметры: лот со следующими полями {
            *   id: long, 
            *   title: string, 
-           *   firstPhotoUrl: string,
+           *   PhotoUrlList: string[],
            *   minPrice: decimal, 
            *   minPriceStep: decimal, 
            *   bidsCount: uint, 
            *   maxBidPrice: decimal, 
            *   startDateTime: dateTime,
            *   timeToLeave: uint,
-           *   status: string (viewed, participated, lider, winer)}
+           *   status: string (viewed, participated, lider, winer)
+           *   description: string
+           *   bidsList: [], где каждый элемент ->
+                        *     bidder: string,
+                        *     price: decimal,
+                        *     offerTime: datetime
+}
