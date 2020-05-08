@@ -11,9 +11,9 @@
            *   pageSize: uint (default value 10)
       * выходные параметры: список лотов, где каждый лот: 
 {
-*   id: long, 
-*   title: string, 
-*   firstPhotoUrl: string,
+           *   id: long, 
+           *   title: string, 
+           *   firstPhotoUrl: string,
 *   minPrice: decimal, 
 *   minPriceStep: decimal, 
 *   bidsCount: uint, 
