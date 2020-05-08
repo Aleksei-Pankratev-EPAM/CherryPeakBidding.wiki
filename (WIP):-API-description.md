@@ -1,5 +1,3 @@
-
-
 1. Получение всех лотов по критериям
       *  Routing: lots/saratov?creatorId=5&status=1
       *  Название метода: get (http-get)
