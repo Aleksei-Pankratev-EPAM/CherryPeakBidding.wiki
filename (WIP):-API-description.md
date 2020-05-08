@@ -5,10 +5,10 @@
       *  Название метода: get (http-get)
       *  входные параметры: 
            *   creatorId: long (defaultValue = null), 
-*         regionId: **int (string?)** (required), 
-*         statusId: int (default value 1), 
-*         pageId: uint (required), 
-*         pageSize: uint (default value 10)
+           *   regionId: **int (string?)** (required), 
+           *   statusId: int (default value 1), 
+           *   pageId: uint (required), 
+           *   pageSize: uint (default value 10)
       * выходные параметры: список лотов, где каждый лот: 
 {
 * id: long, 
