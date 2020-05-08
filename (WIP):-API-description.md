@@ -1,15 +1,15 @@
 
 
 1. Получение всех лотов по критериям
-   a) Routing: lots/saratov?creatorId=5&status=1
-   b) Название метода: get (http-get)
-   c) входные параметры: 
+      *  Routing: lots/saratov?creatorId=5&status=1
+      *  Название метода: get (http-get)
+      *  входные параметры: 
 *         creatorId: long (defaultValue = null), 
 *         regionId: **int (string?)** (required), 
 *         statusId: int (default value 1), 
 *         pageId: uint (required), 
 *         pageSize: uint (default value 10)
-   d) выходные параметры: список лотов, где каждый лот: 
+      * выходные параметры: список лотов, где каждый лот: 
 {
 * id: long, 
 * title: string, 
