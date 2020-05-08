@@ -14,14 +14,14 @@
            *   id: long, 
            *   title: string, 
            *   firstPhotoUrl: string,
-*   minPrice: decimal, 
-*   minPriceStep: decimal, 
-*   bidsCount: uint, 
-*   maxBidPrice: decimal, 
-*   startDateTime: dateTime,
-*   timeToLeave: uint,
-*   status: string (viewed, participated, lider, winer)
-}
+           *   minPrice: decimal, 
+           *   minPriceStep: decimal, 
+           *   bidsCount: uint, 
+           *   maxBidPrice: decimal, 
+           *   startDateTime: dateTime,
+           *   timeToLeave: uint,
+           *   status: string (viewed, participated, lider, winer)
+         }
 2. Получение деталей лота
    * Routing: lots/1
    * Название метода: get (http-get)
