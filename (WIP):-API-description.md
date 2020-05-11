@@ -2,11 +2,63 @@
 *  Routing: lots/saratov?creatorId=5&status=1
 *  Название метода: get (http-get)
 *  входные параметры: 
-    *  creator: long (defaultValue = null) *Создатель лота*, 
-    *  region: string (required) *Название центрального города региона. Пример: saratov*, 
-    *  status: string (default value 'active') *Статус лота*, 
-    *  page: uint (default value 1) *Номер страницы*, 
-    *  pageSize: uint (default value 10) *Количество элементов на странице*
+<table>
+<tr>
+<td>Название параметра</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+<tr>
+<td>creator</td>
+<td>Идентификатор создателя лота</td>
+<td>long</td>
+<td>да</td>
+<td>null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>region</td>
+<td>Название центрального города региона на латинице</td>
+<td>string </td>
+<td>да</td>
+<td></td>
+<td>Данный регион должен существовать в системе. Регистр не важен</td>
+<td>Пример: saratov. Является ли регион обязательным параметром? Если да, то откуда нам взять регион с UI? Если нет, тогда мы берем его по Identity?</td>
+</tr>
+<tr>
+<td>status</td>
+<td>Статус лота</td>
+<td>string</td>
+<td>нет</td>
+<td>active</td>
+<td> Допустимые статусы: см. [Статусы] (https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B-%D0%BB%D0%BE%D1%82%D0%B0) </td>
+<td></td>
+</tr>
+<tr>
+<td>page</td>
+<td>Номер страницы</td>
+<td>uint</td>
+<td>нет</td>
+<td>1</td>
+<td>Положительное целое число</td>
+<td></td>
+</tr>
+<tr>
+<td>pageSize</td>
+<td>Количество элементов на странице</td>
+<td>uint</td>
+<td>нет</td>
+<td>10</td>
+<td>Положительное целое число</td>
+<td></td>
+</tr>
+</table>
+
 * выходные параметры: список лотов, где каждый лот: 
 {
     *   id: long *Уникальный идентификатор*, 
@@ -136,3 +188,4 @@
 Добавить ограничения 
 по длине строк/значениям
 требования по паролю/логину
+размер картинки
