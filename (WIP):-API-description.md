@@ -67,6 +67,14 @@
 * выходные данные:
    * Результат - успешно/неуспешно
 # 5. Получить баланс счета пользователя
+* Routing: user/get-personal-account/1
+* Название метода: getPersonalAccount (http-get)
+* входные параметры:
+  * userId: long (required)
+* выходные параметры:
+{
+  * balance: decimal
+}
 # 6. Получить статистику
 
 
