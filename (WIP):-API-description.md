@@ -41,7 +41,7 @@
 <td>string</td>
 <td>нет</td>
 <td>active</td>
-<td> см. <link rel="alternate" title="Статусы" href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B-%D0%BB%D0%BE%D1%82%D0%B0"> </td>
+<td> см. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B-%D0%BB%D0%BE%D1%82%D0%B0> </td>
 <td></td>
 </tr>
 
