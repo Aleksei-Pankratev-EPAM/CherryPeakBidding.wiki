@@ -1,13 +1,13 @@
 # 1. Получение всех лотов по критериям
-  *  Routing: lots/saratov?creatorId=5&status=1
-  *  Название метода: get (http-get)
-  *  входные параметры: 
-    *   creator: long (defaultValue = null), 
+*  Routing: lots/saratov?creatorId=5&status=1
+*  Название метода: get (http-get)
+*  входные параметры: 
+    *  creator: long (defaultValue = null), 
     *   region: **int (string?)** (required), *AP: Я за string для region*
     *   status: int (default value 1), *AP: Я за enum для statusId*
     *   page: uint (~required~ default value 1), 
     *   pageSize: uint (default value 10)
-  * выходные параметры: список лотов, где каждый лот: 
+* выходные параметры: список лотов, где каждый лот: 
 {
     *   id: long, 
     *   title: string, 
@@ -44,3 +44,15 @@
       * price: decimal,
       * offerTime: datetime *AP: `createdAt`?*
 }
+# 3. Создать лот
+* Routing: lots/create
+* Название метода: post (http-post)
+* входные параметры:
+   * title: string (required),
+   * minPrice: decimal (default value = 5.0),
+ *  biddingTime: ??? (default value = 180?),
+* photos: string[],
+* creatorId: long (required) _Или мы можем получить эту информацию из сессии?_
+# 4. Добавить предложение по лоту
+# 5. Получить баланс счета пользователя
+# 6. Получить статистику
