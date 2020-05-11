@@ -1,13 +1,13 @@
-# 1. Получение всех аукционов по критериям
+# 1. Получение всех лотов по критериям
 *  Routing: lots/saratov?creatorId=5&status=1
 *  Название метода: get (http-get)
 *  входные параметры: 
-    *  creator: long (defaultValue = null) *Создатель аукциона*, 
+    *  creator: long (defaultValue = null) *Создатель лота*, 
     *  region: string (required) *Название центрального города региона. Пример: saratov*, 
-    *  status: string (default value 'active') *Статус аукциона*, 
+    *  status: string (default value 'active') *Статус лота*, 
     *  page: uint (default value 1) *Номер страницы*, 
     *  pageSize: uint (default value 10) *Количество элементов на странице*
-* выходные параметры: список аукционов, где каждый аукцион: 
+* выходные параметры: список лотов, где каждый лот: 
 {
     *   id: long *Уникальный идентификатор*, 
     *   title: string *Название лота*, 
@@ -16,44 +16,47 @@
     *   minPriceStep: decimal *Минимальное приращение цены*, 
     *   bidsCount: uint *Количество предложений*, 
     *   maxOffer: decimal *Максимальная предложенная цена*,
-    *   createdAt: dateTime *Дата и время создания аукциона*,
+    *   createdAt: dateTime *Дата и время создания лота*,
     *   biddingTime: uint *Время одного раунда в секундах*,
     *   timeToLive: uint *Время в секундах, оставшееся до окончания раунда торгов*,
-    *   status: string (viewed, participated, leader, winner) *AP: Я изначально думал про коллекцию булевых признаков, но вообще да, невозможно стать лидером, не приняв участия, невозможно принять участие, не просмотрев и т.п. Так что такой подход со статусами тоже возможен. Но с т.з. визуализации на фронте все-таки удобнее иметь отдельные признаки, тогда признак `viewed` отвечает за, к примеру, полужирное начертание (как в эл. почте), `isLeader` за одну иконку, `isWinner` за другую и т.д. Но не настаиваю. Кстати, насколько я понял, в реквесте мы тоже указываем `status`, но там имеется в виду другой статус - типа, активные/завершенные/все. Если так, то эти поля должны называться по-разному.*
+    *   participationStatus: string (viewed, participated, leader, winner) **
 }
 
 # 2. Получение деталей лота
   * Routing: lots/1
   * Название метода: get (http-get)
   * входные параметры:
-    *   lotId: long
+    *   id: long *Уникальный идентификатор лота*
   * выходные параметры: лот со следующими полями:
  {
-    * id: long, 
-    * title: string, 
-    * PhotoUrlList: string[], *AP: `photos`?*
-    * minPrice: decimal, 
+    * id: long *Уникальный идентификатор лота*, 
+    * title: string *Наименование лота*, 
+    * photos: string[] **,
+    * startPrice: decimal, 
     * minPriceStep: decimal, 
     * bidsCount: uint, 
-    * maxBidPrice: decimal, 
-    * startDateTime: dateTime,*AP: `createdAt`?*
-    * timeToLeave: uint,
-    * status: string (viewed, participated, lider, winer)
+    * maxOffer: decimal, 
+    * createdAt: dateTime *Дата и время создания лота*,
+    * biddingTime: uint *Время одного раунда в секундах*,
+    * participationStatus: string (viewed, participated, leader, winner) **
     * description: string
-    * bidsList: []*AP: `bids`?*, где каждый элемент ->
-      * bidder: string,
-      * price: decimal,
-      * offerTime: datetime *AP: `createdAt`?*
+    * bids: [] **, где каждый элемент ->
+      * bidder: string *имя создателя предложения*,
+      * price: decimal *предлагаемая цена*,
+      * createdAt: datetime *дата создания предложения*
 }
 # 3. Создать лот
 * Routing: lots/create
-* Название метода: post (http-post)
+* Название метода: create (http-post)
 * входные параметры:
    * title: string (required),
-   * minPrice: decimal (default value = 5.0),
- *  biddingTime: ??? (default value = 180?),
-* photos: string[],
-* creatorId: long (required) _Или мы можем получить эту информацию из сессии?_
+   * description: string,
+   * startPrice: decimal (default value = 5.0),
+   * biddingTime: uint (default value = 180?),
+   * photos: string[],
+   * creatorId: long (required) _Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API?_
+* выходные данные:
+   * Ссылку на получение объекта (201 код) - см. п.2.
 # 4. Добавить предложение по лоту
 # 5. Получить баланс счета пользователя
 # 6. Получить статистику
