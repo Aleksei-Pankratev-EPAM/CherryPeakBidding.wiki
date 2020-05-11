@@ -455,7 +455,7 @@
 <td>decimal </td>
 <td>да</td>
 <td></td>
-<td>Не должна быть меньше, чем текущее максимальное значение предложения по лоту + миимальный шаг приращения цены</td>
+<td>Не должна быть меньше, чем текущее максимальное значение предложения по лоту + минимальный шаг приращения цены</td>
 <td></td>
 </tr>
 
@@ -469,21 +469,106 @@
 * входные параметры:
   * userId: long (required)
 * выходные параметры:
-{
   * balance: decimal
-}
 # 7. Получить статистику
-* Routing: top/lots/, top/sellers/hour, top/buyers/day, top/regions/all
+* Routing: top/3/lots/, top/3/sellers/hour, top/3/buyers/day, top/3/regions/all
 * Название метода: top (http-get)
 * входные параметры:
-  * category: string (required),
-  * duration: string (default value = hour). *Временной разрез. Доступные значения: hour/day/all*
+
+<p>Таблица 8.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>count</td>
+<td>Первые n в топе</td>
+<td>uint</td>
+<td>нет</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>category</td>
+<td>Название категории, по которой собирается статистика</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td>Доступные значения: см. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#31-%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8</td>
+<td></td>
+</tr>
+
+<tr>
+<td>duration</td>
+<td>Название временного интервала, в рамках которого собирается статистика</td>
+<td>string</td>
+<td>нет</td>
+<td></td>
+<td>Доступные значения: см. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#32-%D0%92%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BE%D1%82%D1%80%D0%B5%D0%B7%D0%BE%D0%BA</td>
+<td></td>
+</tr>
+
+</table>
+
 * выходные параметры: список, где каждый элемент ->
-{
-  * rate: uint,
-  * title: string *Имя объекта из категории - Саратов, Стул, Иванов*,
-  * value: decimal 
-}
+
+<p>Таблица 9.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>rate</td>
+<td>Позиция в топе</td>
+<td>uint</td>
+<td>да</td>
+<td></td>
+<td>Положительное число от 1</td>
+<td></td>
+</tr>
+
+<tr>
+<td>title</td>
+<td>Имя объекта из категории</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td>Название лота/название региона/имя пользователя</td>
+<td></td>
+</tr>
+
+<tr>
+<td>value</td>
+<td>Значение, по которому строится рейтинг</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td>Сумма выручки/Количество проданных/купленных лотов/Количество завершенных аукционов</td>
+</tr>
+
+</table>
+
 # 8. Закрыть лот
 * Routing: lots/complete/1
 * Название метода: complete (http-get)
@@ -493,23 +578,117 @@
   * успешно/неуспешно
 
 **Необходимо согласование с @Liudmila_Timofeeva**
+
 # 9. Register
 * Routing: user/sign-up
 * Название метода: singUp (http-post)
 * Входные параметры:
-  * login: string (required),
-  * password: string (required) *hashed value*,
-  * email: string (required),
-  * region: string (required)  
+
+<p>Таблица 9.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>login</td>
+<td>Логин</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td>См. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security#1-%D0%A2%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BA-%D0%BB%D0%BE%D0%B3%D0%B8%D0%BD%D1%83</td>
+<td></td>
+</tr>
+
+<tr>
+<td>email</td>
+<td>Адрес электронной почты</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td>См. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security п.2.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>password</td>
+<td>Пароль</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td>См. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security п.3 и п.4.</td>
+<td></td>
+</tr>
+
+<tr>
+<td>region</td>
+<td>Ключ региона</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td>См. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security п.2.</td>
+<td>Пример: saratov</td>
+</tr>
+
+</table>
+
 * Выходные параметры:
   * успешно/неуспешно
 # 10. Log in
 * Routing: user/sign-in
 * Название метода: singIn (http-post)
 * Входные параметры:
-  * login: string (required),
-  * password: string (required) *hashed value*,
-  * rememberMe: bool
+
+<p>Таблица 10.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>login</td>
+<td>Логин</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>password</td>
+<td>Пароль</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>rememberMe</td>
+<td>Запомнить меня?</td>
+<td>bool</td>
+<td>нет</td>
+<td></td>
+<td></td>
+</tr>
+
+</table>
+
 * Выходные параметры:
   * успешно/неуспешно
 # 11. Log out
@@ -524,5 +703,3 @@
 !!!! Добавить возможные response HTTP Codes для каждого метода
 Добавить ограничения 
 по длине строк/значениям
-требования по паролю/логину
-размер картинки
