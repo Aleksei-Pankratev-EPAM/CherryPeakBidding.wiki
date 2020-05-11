@@ -1,6 +1,9 @@
+# 0. Общие требования
+* Все вызовы API требуют авторизации (напр., посредством токена, передаваемого в заголовке `Authorization`). Получение токена производится путем аутентификации на IdentityServer. Информация о пользователе (Id И регион) получается на основании переданного токена.
+
 # 1. Получение всех лотов по критериям
-*  Routing: lots/saratov?creatorId=5&status=1
-*  Название метода: get (http-get)
+*  Routing: `/api/lots?region=saratov&creator=5&status=active`
+*  Название метода: http-get
 *  входные параметры: 
 <p> Таблица 1.</p>
 <table>
@@ -41,7 +44,7 @@
 <td>string</td>
 <td>нет</td>
 <td>active</td>
-<td> см. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B-%D0%BB%D0%BE%D1%82%D0%B0> </td>
+<td> см. [Статусы-лота](https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-Статусы-лота) </td>
 <td></td>
 </tr>
 
@@ -192,15 +195,15 @@
 <td>string</td>
 <td>да</td>
 <td></td>
-<td>См. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#2-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%B8%D1%8F-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F-%D0%B2-%D0%B0%D1%83%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%B5 </td>
+<td>См. [2-Статус-участия-пользователя-в-аукционе](https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#2-Статус-участия-пользователя-в-аукционе) </td>
 <td></td>
 </tr>
 
 </table>
 
 # 2. Получение деталей лота
-* Routing: lots/1
-* Название метода: get (http-get)
+* Routing: `/api/lots/1`
+* Название метода: http-get
 * входные параметры:
     *   id: long *Уникальный идентификатор лота*
 * Возможные HTTP codes в ответе
@@ -291,7 +294,7 @@
 </table>
 
 # 3. Добавление фото для лота
-* Routing: lots/photos/add
+* Routing: `/api/photos`
 * Название метода: addPhoto (http-post)
 * входные параметры:
 
@@ -310,13 +313,13 @@
 </tr>
 
 <tr>
-<td>photoId</td>
-<td>Идентификатор фото</td>
+<td>lotGuid</td>
+<td>GUID лота, к которому прикрепляется фото. Генерируется клиентом.</td>
 <td>string</td>
-<td>нет</td>
+<td>да</td>
 <td></td>
 <td></td>
-<td>Может быть это будет GUID? Требует дополнительного обсуждения</td>
+<td></td>
 </tr>
 
 <tr>
@@ -335,8 +338,8 @@
    * url: string
 
 # 4. Создать лот
-* Routing: lots/create
-* Название метода: create (http-post)
+* Routing: `/api/lots`
+* Название метода: http-post
 * входные параметры:
 
 <p>Таблица 6.</p>
@@ -351,6 +354,16 @@
 <td>Значение по умолчанию</td>
 <td>Ограничения</td>
 <td>Комментарий</td>
+</tr>
+
+<tr>
+<td>lotGuid</td>
+<td>GUID лота. Создается на клиенте, служит для связывания с ранее загруженными изображениями.</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 
 <tr>
@@ -393,26 +406,6 @@
 <td></td>
 </tr>
 
-<tr>
-<td>photos</td>
-<td>Список URL фотографий лота </td>
-<td>string[]</td>
-<td>нет</td>
-<td>[]</td>
-<td>Не более трех элементов в списке</td>
-<td></td>
-</tr>
-
-<tr>
-<td>creatorId</td>
-<td>Уникальный идентификатор создателя лота</td>
-<td>long</td>
-<td>да</td>
-<td></td>
-<td>Не более трех элементов в списке</td>
-<td>_Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API?_</td>
-</tr>
-
 </table>
 
 * Возможные HTTP codes в ответе
@@ -421,8 +414,8 @@
     * Ссылку на получение деталей лота - см. п.2.
 
 # 5. Добавить предложение по лоту
-* Routing: bids/create
-* Название метода: create (http-post)
+* Routing: `/api/lots/{lotId}/bids`
+* Название метода: http-post
 * входные параметры:
 
 <p>Таблица 7.</p>
@@ -437,16 +430,6 @@
 <td>Значение по умолчанию</td>
 <td>Ограничения</td>
 <td>Комментарий</td>
-</tr>
-
-<tr>
-<td>bidderId</td>
-<td>Идентификатор пользователя, создающего предложение</td>
-<td>long</td>
-<td>да</td>
-<td></td>
-<td></td>
-<td>_Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API? Или для API мы будем получать токен IdentityServer-a?_</td>
 </tr>
 
 <tr>
@@ -472,19 +455,25 @@
 </table>
 
 * Возможные HTTP codes в ответе
-  * 400 - создатель предложение или лот не найдены
+  * 400 - лот не найден
+  * 402 - предложение поступило после закрытия торгов, или предложенная сумма недостаточна, или у пользователя недостаточно средств на счету (детализация в теле ответа)
   * 201 - предложение создано успешно
 
 # 6. Получить баланс счета пользователя
-* Routing: user/get-personal-account/1
-* Название метода: getPersonalAccount (http-get)
+* Routing: `/api/users/{userId}/balance`
+* Название метода: http-get
 * входные параметры:
   * userId: long (required)
 * выходные параметры:
   * balance: decimal
+
+* Возможные HTTP codes в ответе
+  * 403 - userId не соответствует Id текущего пользователя (если пользователь - не администратор)
+  * 200 - успешно
+
 # 7. Получить статистику
-* Routing: top/3/lots/, top/3/sellers/hour, top/3/buyers/day, top/3/regions/all
-* Название метода: top (http-get)
+* Routing: top/3/lots/, top/3/sellers/hour, top/3/buyers/day, top/3/regions/all *AP: Я за получение всей статистики одним запросом к серверу*
+* Название метода: http-get
 * входные параметры:
 
 <p>Таблица 8.</p>
@@ -517,7 +506,7 @@
 <td>string</td>
 <td>да</td>
 <td></td>
-<td>Доступные значения: см. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#31-%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D0%B8</td>
+<td>Доступные значения: см. [31-Категории](https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#31-Категории)</td>
 <td></td>
 </tr>
 
@@ -527,7 +516,7 @@
 <td>string</td>
 <td>нет</td>
 <td></td>
-<td>Доступные значения: см. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#32-%D0%92%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BE%D1%82%D1%80%D0%B5%D0%B7%D0%BE%D0%BA</td>
+<td>Доступные значения: см. [32-Временной-отрезок](https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#32-Временной-отрезок)</td>
 <td></td>
 </tr>
 
@@ -585,15 +574,19 @@
 </table>
 
 # 8. Закрыть лот
-* Routing: lots/complete/1
-* Название метода: complete (http-get)
+* Routing: `/api/lots/{lotId}`
+* Название метода: http-patch
 * входные параметры:
   * lotId: long (required)
+  * status: completed, см. [Статусы-лота](https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-Статусы-лота) 
+
 * Возможные HTTP codes в ответе
   * 404 - лот не найден
   * 403 - нет прав
   * ??? - уже закрыт
   * 200 - успешно
+
+***
 
 **Необходимо согласование с @Liudmila_Timofeeva**
 
