@@ -16,7 +16,7 @@
 <td>creator</td>
 <td>Идентификатор создателя лота</td>
 <td>long</td>
-<td>да</td>
+<td>нет</td>
 <td>null</td>
 <td></td>
 <td></td>
