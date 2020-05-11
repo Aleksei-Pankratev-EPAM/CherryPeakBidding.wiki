@@ -187,12 +187,16 @@
 <td>Статус участия пользователя в аукционе</td>
 <td>string</td>
 <td>да</td>
-<td>По умолчанию равно biddingTime</td>
+<td></td>
 <td>См. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#2-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%B8%D1%8F-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F-%D0%B2-%D0%B0%D1%83%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%B5 </td>
 <td></td>
 </tr>
 
 </table>
+
+* Возможные HTTP codes в ответе
+  * 404 - регион не найден
+  * 200 - поиск был произведен успешно. Отсутствие подходящих лотов является вариантом нормы.
 
 # 2. Получение деталей лота
   * Routing: lots/1
