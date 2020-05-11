@@ -2,7 +2,9 @@
 *  Routing: lots/saratov?creatorId=5&status=1
 *  Название метода: get (http-get)
 *  входные параметры: 
+<p> Таблица 1.</p>
 <table>
+
 <tr>
 <td>Название параметра</td>
 <td>Описание</td>
@@ -12,6 +14,7 @@
 <td>Ограничения</td>
 <td>Комментарий</td>
 </tr>
+
 <tr>
 <td>creator</td>
 <td>Идентификатор создателя лота</td>
@@ -21,6 +24,7 @@
 <td></td>
 <td></td>
 </tr>
+
 <tr>
 <td>region</td>
 <td>Название центрального города региона на латинице</td>
@@ -30,6 +34,7 @@
 <td>Данный регион должен существовать в системе. Регистр не важен</td>
 <td>Пример: saratov. Является ли регион обязательным параметром? Если да, то откуда нам взять регион с UI? Если нет, тогда мы берем его по Identity?</td>
 </tr>
+
 <tr>
 <td>status</td>
 <td>Статус лота</td>
@@ -39,6 +44,7 @@
 <td> Допустимые статусы: см. [Статусы] (https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B-%D0%BB%D0%BE%D1%82%D0%B0) </td>
 <td></td>
 </tr>
+
 <tr>
 <td>page</td>
 <td>Номер страницы</td>
@@ -48,6 +54,7 @@
 <td>Положительное целое число</td>
 <td></td>
 </tr>
+
 <tr>
 <td>pageSize</td>
 <td>Количество элементов на странице</td>
@@ -57,9 +64,12 @@
 <td>Положительное целое число</td>
 <td></td>
 </tr>
+
 </table>
 
 * выходные параметры: список лотов, где каждый лот 
+<p>Таблица 2.</p>
+
 <table>
 
 <tr>
@@ -189,51 +199,268 @@
   * Название метода: get (http-get)
   * входные параметры:
     *   id: long *Уникальный идентификатор лота*
-  * выходные параметры: лот со следующими полями:
- {
-    * id: long *Уникальный идентификатор лота*, 
-    * title: string *Наименование лота*, 
-    * photos: string[] **,
-    * startPrice: decimal, 
-    * minPriceStep: decimal, 
-    * bidsCount: uint, 
-    * maxOffer: decimal, 
-    * createdAt: dateTime *Дата и время создания лота*,
-    * biddingTime: uint *Время одного раунда в секундах*,
-    * participationStatus: string (viewed, participated, leader, winner) **
-    * description: string
-    * bids: [] **, где каждый элемент ->
-      * bidder: string *имя создателя предложения*,
-      * price: decimal *предлагаемая цена*,
-      * createdAt: datetime *дата создания предложения*
-}
+  * выходные параметры: лот с полями из т.2. плюс:
+
+<p>Таблица 3.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>description</td>
+<td>Описание лота</td>
+<td>string</td>
+<td>нет</td>
+<td>null</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>bids</td>
+<td>Описание лота</td>
+<td>[] предложений, где каждый объект см. т.4</td>
+<td>нет</td>
+<td>null</td>
+<td></td>
+<td></td>
+</tr>
+
+</table>
+
+<p>Таблица 4.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>bidder</td>
+<td>Имя создателя предложения</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>price</td>
+<td>Предлагаемая цена</td>
+<td>decimal</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>createdAt</td>
+<td>Дата создания предложения</td>
+<td>dateTime</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+
+</table>
+
 # 3. Добавление фото для лота
 * Routing: lots/photos/add
 * Название метода: addPhoto (http-post)
 * входные параметры:
-   * photoId: string (required?) *GUID*,
-   * photo: byte[] (required)
+
+<p>Таблица 5.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>photoId</td>
+<td>Идентификатор фото</td>
+<td>string</td>
+<td>нет</td>
+<td></td>
+<td></td>
+<td>Может быть это будет GUID? Требует дополнительного обсуждения</td>
+</tr>
+
+<tr>
+<td>photo</td>
+<td>Картинка</td>
+<td>byte</td>
+<td>да</td>
+<td></td>
+<td>Максимальный размер фото - 5MB</td>
+<td></td>
+</tr>
+
+</table>
+
 * выходные параметры:
    * url: string
+
 # 4. Создать лот
 * Routing: lots/create
 * Название метода: create (http-post)
 * входные параметры:
-   * title: string (required),
-   * description: string,
-   * startPrice: decimal (default value = 5.0),
-   * biddingTime: uint (default value = 180?),
-   * photos: string[],
-   * creatorId: long (required) _Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API?_
+
+<p>Таблица 6.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>title</td>
+<td>Название лота</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td>Максимальная длина 50 символов</td>
+<td></td>
+</tr>
+
+<tr>
+<td>description</td>
+<td>Описание лота</td>
+<td>string</td>
+<td>нет</td>
+<td></td>
+<td>Максимальная длина 1000 символов</td>
+<td></td>
+</tr>
+
+<tr>
+<td>startPrice</td>
+<td>Начальная цена</td>
+<td>decimal</td>
+<td>да</td>
+<td>1</td>
+<td>Положительное число</td>
+<td></td>
+</tr>
+
+<tr>
+<td>biddingTime</td>
+<td>Время одного раунда торгов в секундах</td>
+<td>uint</td>
+<td>да</td>
+<td>180</td>
+<td>Положительное число</td>
+<td></td>
+</tr>
+
+<tr>
+<td>photos</td>
+<td>Список URL фотографий лота </td>
+<td>string[]</td>
+<td>нет</td>
+<td>[]</td>
+<td>Не более трех элементов в списке</td>
+<td></td>
+</tr>
+
+<tr>
+<td>creatorId</td>
+<td>Уникальный идентификатор создателя лота</td>
+<td>long</td>
+<td>да</td>
+<td></td>
+<td>Не более трех элементов в списке</td>
+<td>_Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API?_</td>
+</tr>
+
+</table>
+
 * выходные данные:
    * Ссылку на получение деталей лота(201 код) - см. п.2.
 # 5. Добавить предложение по лоту
 * Routing: bids/create
 * Название метода: create (http-post)
 * входные параметры:
-   * bidderId: long (required)  _Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API? Или для API мы будем получать токен IdentityServer-a?_
-   * lotId: long (required),
-   * offer: decimal (required)
+
+<p>Таблица 7.</p>
+
+<table>
+
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+
+<tr>
+<td>bidderId</td>
+<td>Идентификатор пользователя, создающего предложение</td>
+<td>long</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td>_Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API? Или для API мы будем получать токен IdentityServer-a?_</td>
+</tr>
+
+<tr>
+<td>lotId</td>
+<td>Идентификатор лота, по которому создается предложение</td>
+<td>long</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>offer</td>
+<td>Сумма предложения</td>
+<td>decimal </td>
+<td>да</td>
+<td></td>
+<td>Не должна быть меньше, чем текущее максимальное значение предложения по лоту + миимальный шаг приращения цены</td>
+<td></td>
+</tr>
+
+</table>
+
 * выходные данные:
    * Результат - успешно/неуспешно
 # 6. Получить баланс счета пользователя
