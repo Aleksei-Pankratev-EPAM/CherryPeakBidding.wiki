@@ -60,6 +60,125 @@
 </table>
 
 * выходные параметры: список лотов, где каждый лот: 
+<table>
+<tr>
+<td>Название свойства</td>
+<td>Описание</td>
+<td>Тип</td>
+<td>Обязательный</td>
+<td>Значение по умолчанию</td>
+<td>Ограничения</td>
+<td>Комментарий</td>
+</tr>
+<tr>
+<td>id</td>
+<td>Уникальный идентификатор лота</td>
+<td>long</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>title</td>
+<td>Название лота</td>
+<td>string</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>mainPhotoUrl</td>
+<td>Ссылка URL на фото</td>
+<td>string</td>
+<td>нет</td>
+<td>null</td>
+<td>Валидный URL на картинку</td>
+<td></td>
+</tr>
+<tr>
+<td>startPrice</td>
+<td>Начальная цена</td>
+<td>decimal</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>minPriceStep</td>
+<td>Минимальное приращение цены</td>
+<td>decimal</td>
+<td>да</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>bidsCount</td>
+<td>Количество предложений</td>
+<td>uint</td>
+<td>да</td>
+<td>0</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>maxOffer</td>
+<td>Максимальная предложенная цена</td>
+<td>decimal</td>
+<td>нет</td>
+<td>null</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>createdAt</td>
+<td>Дата и время создания лота</td>
+<td>dateTime</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>biddingTime</td>
+<td>Время одного раунда в секундах</td>
+<td>uint</td>
+<td>да</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>biddingTime</td>
+<td>Время одного раунда в секундах</td>
+<td>uint</td>
+<td>да</td>
+<td>180</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>timeToLive</td>
+<td>Время в секундах, оставшееся до окончания раунда торгов</td>
+<td>uint</td>
+<td>да</td>
+<td>По умолчанию равно biddingTime</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>participationStatus</td>
+<td>Статус участия пользователя в аукционе</td>
+<td>string</td>
+<td>да</td>
+<td>По умолчанию равно biddingTime</td>
+<td>См. https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#2-%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81-%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%B8%D1%8F-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F-%D0%B2-%D0%B0%D1%83%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%B5 </td>
+<td></td>
+</tr>
+</tbody>
 {
     *   id: long *Уникальный идентификатор*, 
     *   title: string *Название лота*, 
