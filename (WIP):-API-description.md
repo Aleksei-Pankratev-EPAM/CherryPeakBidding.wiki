@@ -69,7 +69,7 @@
 * Routing: bids/create
 * Название метода: create (http-post)
 * входные параметры:
-   * bidderId: long (required)  _Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API?_
+   * bidderId: long (required)  _Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API? Или для API мы будем получать токен IdentityServer-a?_
    * lotId: long (required),
    * offer: decimal (required)
 * выходные данные:
@@ -103,4 +103,36 @@
 * выходные параметры:
   * успешно/неуспешно
 
+**Необходимо согласование с @Liudmila_Timofeeva**
+# 9. Register
+* Routing: user/sign-up
+* Название метода: singUp (http-post)
+* Входные параметры:
+  * login: string (required),
+  * password: string (required) *hashed value*,
+  * email: string (required),
+  * region: string (required)  
+* Выходные параметры:
+  * успешно/неуспешно
+# 10. Log in
+* Routing: user/sign-in
+* Название метода: singIn (http-post)
+* Входные параметры:
+  * login: string (required),
+  * password: string (required) *hashed value*,
+  * rememberMe: bool
+* Выходные параметры:
+  * успешно/неуспешно
+# 11. Log out
+* Routing: user/sign-out
+* Название метода: singOut (http-get)
+* Входные параметры:
+  * ????
+* Выходные параметры:
+  * успешно/неуспешно
+
+
 !!!! Добавить возможные response HTTP Codes для каждого метода
+Добавить ограничения 
+по длине строк/значениям
+требования по паролю/логину
