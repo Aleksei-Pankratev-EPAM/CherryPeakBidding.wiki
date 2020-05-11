@@ -1,12 +1,12 @@
-# 1. Получение всех лотов по критериям
+# 1. Получение всех аукционов по критериям
 *  Routing: lots/saratov?creatorId=5&status=1
 *  Название метода: get (http-get)
 *  входные параметры: 
-    *  creator: long (defaultValue = null), 
-    *   region: **int (string?)** (required), *AP: Я за string для region*
-    *   status: int (default value 1), *AP: Я за enum для statusId*
-    *   page: uint (~required~ default value 1), 
-    *   pageSize: uint (default value 10)
+    *  creator: long (defaultValue = null) *Создатель аукциона*, 
+    *  region: string (required) *Название центрального города региона. Пример: saratov*, 
+    *  status: string (default value 'active') *Статус аукциона*, 
+    *  page: uint (default value 1) *Номер страницы*, 
+    *  pageSize: uint (default value 10) *Количество элементов на странице*
 * выходные параметры: список лотов, где каждый лот: 
 {
     *   id: long, 
