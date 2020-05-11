@@ -45,7 +45,15 @@
       * price: decimal *предлагаемая цена*,
       * createdAt: datetime *дата создания предложения*
 }
-# 3. Создать лот
+# 3. Добавление фото для лота
+* Routing: lots/photos/add
+* Название метода: addPhoto (http-post)
+* входные параметры:
+   * photoId: string (required?) *GUID*,
+   * photo: byte[] (required)
+* выходные параметры:
+   * url: string
+# 4. Создать лот
 * Routing: lots/create
 * Название метода: create (http-post)
 * входные параметры:
@@ -57,7 +65,7 @@
    * creatorId: long (required) _Или мы можем получить эту информацию из сессии? Как тогда мы будем пользоваться этим методом через API?_
 * выходные данные:
    * Ссылку на получение деталей лота(201 код) - см. п.2.
-# 4. Добавить предложение по лоту
+# 5. Добавить предложение по лоту
 * Routing: bids/create
 * Название метода: create (http-post)
 * входные параметры:
@@ -66,7 +74,7 @@
    * offer: decimal (required)
 * выходные данные:
    * Результат - успешно/неуспешно
-# 5. Получить баланс счета пользователя
+# 6. Получить баланс счета пользователя
 * Routing: user/get-personal-account/1
 * Название метода: getPersonalAccount (http-get)
 * входные параметры:
@@ -75,7 +83,24 @@
 {
   * balance: decimal
 }
-# 6. Получить статистику
-
+# 7. Получить статистику
+* Routing: top/lots/, top/sellers/hour, top/buyers/day, top/regions/all
+* Название метода: top (http-get)
+* входные параметры:
+  * category: string (required),
+  * duration: string (default value = hour). *Временной разрез. Доступные значения: hour/day/all*
+* выходные параметры: список, где каждый элемент ->
+{
+  * rate: uint,
+  * title: string *Имя объекта из категории - Саратов, Стул, Иванов*,
+  * value: decimal 
+}
+# 8. Закрыть лот
+* Routing: lots/complete/1
+* Название метода: complete (http-get)
+* входные параметры:
+  * lotId: long (required)
+* выходные параметры:
+  * успешно/неуспешно
 
 !!!! Добавить возможные response HTTP Codes для каждого метода
