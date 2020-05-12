@@ -44,7 +44,7 @@
 <td>string</td>
 <td>нет</td>
 <td>active</td>
-<td> см. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-Статусы-лота">Статусы-лота</a></td>
+<td> см. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Constants#1-Статусы-лота">Статусы-лота</a></td>
 <td></td>
 </tr>
 
@@ -195,7 +195,7 @@
 <td>string</td>
 <td>да</td>
 <td></td>
-<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#2-Статус-участия-пользователя-в-аукционе">Статусы участия пользователя в аукционе</a></td>
+<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Constants#2-Статус-участия-пользователя-в-аукционе">Статусы участия пользователя в аукционе</a></td>
 <td></td>
 </tr>
 
@@ -653,7 +653,7 @@
 * Название метода: http-patch
 * входные параметры:
   * lotId: long (required)
-  * status: completed, см. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#1-Статусы-лота">Статусы лота</a>
+  * status: completed, см. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Constants#1-Статусы-лота">Статусы лота</a>
 
 * Возможные HTTP codes в ответе
   * 404 - лот не найден
@@ -690,7 +690,7 @@
 <td>string</td>
 <td>да</td>
 <td></td>
-<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security#1-Требования-к-логину">Требования к логину</a></td>
+<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Security#1-Требования-к-логину">Требования к логину</a></td>
 <td></td>
 </tr>
 
@@ -700,7 +700,7 @@
 <td>string</td>
 <td>да</td>
 <td></td>
-<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security#2-Требования-к-e-mail">Требования к email</a></td>
+<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Security#2-Требования-к-e-mail">Требования к email</a></td>
 <td></td>
 </tr>
 
@@ -710,7 +710,7 @@
 <td>string</td>
 <td>да</td>
 <td></td>
-<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security#3-Требования-к-паролю">Требования к паролю</a> и <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Security#4-Требования-к-передаче-пароля-по-сети">Требования к передаче пароля по сети</a></td>
+<td>См. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Security#3-Требования-к-паролю">Требования к паролю</a> и <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Security#4-Требования-к-передаче-пароля-по-сети">Требования к передаче пароля по сети</a></td>
 <td></td>
 </tr>
 
@@ -720,7 +720,7 @@
 <td>string</td>
 <td>да</td>
 <td></td>
-<td>Валидный существующий регион см. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/(WIP)-Constants#3-Регионы">Регионы</a></td>
+<td>Валидный существующий регион см. <a href="https://github.com/Aleksei-Pankratev-EPAM/CherryPeakBidding/wiki/Constants#3-Регионы">Регионы</a></td>
 <td>Пример: saratov</td>
 </tr>
 
