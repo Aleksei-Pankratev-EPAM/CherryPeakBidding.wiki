@@ -335,7 +335,7 @@
 <tr>
 <td>photo</td>
 <td>Картинка</td>
-<td>byte</td>
+<td>byte[]</td>
 <td>да</td>
 <td></td>
 <td>Максимальный размер фото - 5MB</td>
