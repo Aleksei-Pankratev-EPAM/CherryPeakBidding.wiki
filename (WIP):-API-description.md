@@ -110,12 +110,12 @@
 </tr>
 
 <tr>
-<td>photos</td>
-<td>Ссылки URL на фото</td>
+<td>mainPhotoUrl</td>
+<td>Ссылка URL на первое фото</td>
 <td>string</td>
 <td>нет</td>
 <td>null</td>
-<td>Валидные URL на картинку. Используется только первая</td>
+<td>Валидная URL на картинку.</td>
 <td></td>
 </tr>
 
@@ -232,6 +232,16 @@
 <td>нет</td>
 <td>null</td>
 <td></td>
+<td></td>
+</tr>
+
+<tr>
+<td>photos</td>
+<td>Ссылки URL на фото</td>
+<td>string[]</td>
+<td>нет</td>
+<td>null</td>
+<td>Валидные URL на картинку. Используется только первая</td>
 <td></td>
 </tr>
 
