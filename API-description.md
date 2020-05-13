@@ -777,7 +777,7 @@
 
 ***
 
-**Необходимо согласование с @Liudmila_Timofeeva**
+**Для аутентификации будет использоваться IdentityServer**
 
 # 10. Register
 * Routing: user/sign-up
