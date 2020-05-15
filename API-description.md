@@ -777,13 +777,15 @@
 
 ***
 
+# 10. Authentication and Authorization
+
 **Для аутентификации будет использоваться IdentityServer**
 * 
 http://localhost:5000/.well-known/openid-configuration, you should see the so-called discovery document. The discovery document is a standard endpoint in identity servers. The discovery document will be used by your clients and APIs to download the necessary configuration data.
 
 For communication should be used oidc-client (identityModel)
 
-# 10. Register
+# 11. Register
 * Routing: user/sign-up
 * Название метода: singUp (http-post)
 * Входные параметры:
@@ -846,7 +848,7 @@ For communication should be used oidc-client (identityModel)
 
 * Выходные параметры:
   * успешно/неуспешно
-# 11. Log in
+# 12. Log in
 * Routing: user/sign-in
 * Название метода: singIn (http-post)
 * Входные параметры:
